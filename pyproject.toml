@@ -33,7 +33,7 @@ dependencies = [
   'numpy==2.*',
   'sunpy==6.*',
   'matplotlib==3.10.*',
-  'basemap',
+  'cartopy',
   'swxsoc @ git+https://github.com/swxsoc/swxsoc.git@main',
   'gitpython==3.1.*',
   'solarnet_metadata',
@@ -58,8 +58,8 @@ other = ['ipython', 'pre-commit', 'gitpython']
 [tool.setuptools.package-data]
 "padre_craft.data" = ["**"]
 
-[tool.setuptools]
-packages = ["padre_craft"]
+[tool.setuptools.packages.find]
+include = ["padre_craft*"]
 
 [tool.setuptools_scm]
 write_to = "padre_craft/_version.py"
