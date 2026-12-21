@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=45", "setuptools_scm[toml]>=6.2", "wheel"]
+requires = ["setuptools>=77", "setuptools_scm[toml]>=6.2", "wheel"]
 build-backend = 'setuptools.build_meta'
 
 [project]
@@ -9,18 +9,21 @@ readme = "README.rst"
 dynamic = ["version"]
 authors = [
   { name = "Steven Christe", email = "steven.christe@nasa.gov" },
-  { name = "Andrew Robbertz", email = "a.robbertz@gmail.com" },
+  {name = "Andrew Robbertz", email = "andrew.l.robbertz@nasa.gov"},
 ]
-license = { file = "LICENSE.rst" }
-requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE.md"]
+requires-python = ">=3.11"
 keywords = ["nasa mission", "space weather"]
 classifiers = [
   "Development Status :: 3 - Alpha",
-  "License :: OSI Approved :: Apache 2.0",
   "Natural Language :: English",
   "Operating System :: OS Independent",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Intended Audience :: Science/Research",
   "Topic :: Scientific/Engineering",
   "Topic :: Scientific/Engineering :: Physics",
@@ -41,35 +44,16 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-  'coverage>=5.0.3',
-  'pytest',
-  'pytest-astropy',
-  'pytest-cov',
-  'coverage[toml]',
-  'pytest-doctestplus',
-  'pytest-remotedata',
-  'ruff',
+  "padre_craft[net, other, docs, test, style]"
 ]
 
-docs = [
-  'sphinx',
-  'sphinx-automodapi',
-  'matplotlib',
-  'sphinx-copybutton',
-  'pydata-sphinx-theme',
-]
+net = ['moto']
+docs = ['sphinx', 'sphinx-automodapi', 'matplotlib', 'sphinx-copybutton', 'pydata-sphinx-theme']
 
-test = [
-  'pytest',
-  'pytest-astropy',
-  'pytest-cov',
-  'coverage[toml]',
-  'moto',
-  "pytest-remotedata",
-  "pytest-doctestplus",
-]
+test = ['pytest', 'pytest-astropy', 'pytest-cov', 'coverage[toml]', 'moto']
 
 style = ['ruff']
+other = ['ipython', 'pre-commit', 'gitpython']
 
 [tool.setuptools.package-data]
 "padre_craft.data" = ["**"]
@@ -144,8 +128,8 @@ exclude = [
 line-length = 88
 indent-width = 4
 
-# Assume Python 3.10
-target-version = "py310"
+# Assume Python 3.11
+target-version = "py311"
 
 [tool.ruff.lint]
 # Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`)  codes by default.
