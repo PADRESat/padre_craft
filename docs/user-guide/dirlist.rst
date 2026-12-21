@@ -86,9 +86,9 @@ filter rows. For example, to list all MeDDEA photon files larger than 10 MB:
 
     >>> import astropy.units as u
     >>> mask = (dir_list.file_list["instrument"] == "meddea") & (dir_list.file_list["data_type"] == "photon") & (dir_list.file_list["size"] > 10 * u.MB)  # noqa: E501
-    >>> print(dir_list.file_list[mask]["file_name", "size", "file_time"])
-            file_name              size               file_time       
-                            Mbyte
+    >>> dir_list.file_list[mask]["file_name", "size", "file_time"].pprint(max_lines=12, max_width=80)  # doctest: +NORMALIZE_WHITESPACE
+          file_name              size               file_time       
+                          Mbyte
     -------------------- ------------------ -----------------------
     MDA0260121102925.dat 10.486877999999999 2026-01-21T10:29:25.000
     MDA0260121111943.dat 10.486673999999999 2026-01-21T11:19:43.000
