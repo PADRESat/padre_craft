@@ -1,3 +1,6 @@
+import re
+from pathlib import Path
+
 import astropy.units as u
 import numpy as np
 import pytest
@@ -267,18 +270,16 @@ def test_dirlist_to_sharp(dir_list):
 
 
 def test_dirlist_binfile_error():
-    with pytest.raises(
-        ValueError,
-        match=f"Could not read file {bin_test_file}. Ensure it is a valid ASCII file and not a binary file.",
-    ):
+    expected = f"Could not read file {bin_test_file}. Ensure it is a valid ASCII file and not a binary file."
+    with pytest.raises(ValueError, match=re.escape(expected)):
         dirlist.DirList(bin_test_file)
 
 
 def test_dirlist_filenotfound_error():
-    with pytest.raises(
-        FileNotFoundError, match="File not found: /path/to/nonexistent/file.txt"
-    ):
-        dirlist.DirList("/path/to/nonexistent/file.txt")
+    missing_file = "/path/to/nonexistent/file.txt"
+    expected = f"File not found: {Path(missing_file)}"
+    with pytest.raises(FileNotFoundError, match=re.escape(expected)):
+        dirlist.DirList(missing_file)
 
 
 def test_to_csv(tmp_path, dir_list):
