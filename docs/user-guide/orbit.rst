@@ -51,16 +51,15 @@ A timeseries of the orbit data can be obtained using the `timeseries` parameter:
 .. code-block:: python
 
     >>> padre_orbit_ts = padre_orbit.timeseries
-    >>> print(padre_orbit_ts)
-              time               longitude      ... in_upper_belt in_lower_belt
-                                    deg         ...
-    ----------------------- ------------------- ... ------------- -------------
-    2025-12-19T01:00:00.000 -152.34855524057318 ...         False         False
-    2025-12-19T01:01:00.000 -157.47227278912428 ...         False         False
-    2025-12-19T01:02:00.000  -161.2502412750741 ...         False         False
-    2025-12-19T01:03:00.000 -164.17354646949326 ...          True         False
-    2025-12-19T01:04:00.000 -166.52667917825477 ...          True         False
-    2025-12-19T01:05:00.000 -168.48329707870266 ...          True         False
+    >>> padre_orbit_ts["time", "in_sun", "in_saa", "in_upper_belt", "in_lower_belt"].pprint(max_lines=-1, max_width=80)  # doctest: +NORMALIZE_WHITESPACE
+                       time in_sun in_saa in_upper_belt in_lower_belt
+    ----------------------- ------ ------ ------------- -------------
+    2025-12-19T01:00:00.000   True  False         False         False
+    2025-12-19T01:01:00.000   True  False         False         False
+    2025-12-19T01:02:00.000   True  False         False         False
+    2025-12-19T01:03:00.000   True  False          True         False
+    2025-12-19T01:04:00.000   True  False          True         False
+    2025-12-19T01:05:00.000   True  False          True         False
 
 Visualization
 =============

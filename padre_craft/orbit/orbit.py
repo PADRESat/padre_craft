@@ -294,32 +294,36 @@ class PadreOrbit:
 
     def plot_geolocation(self):
         if self.calculated:
+            import cartopy.crs as ccrs
             import matplotlib.pyplot as plt
             from matplotlib import colormaps
-            from mpl_toolkits.basemap import Basemap
 
             cm = colormaps["rainbow"]
             colorlist = (self.time.jd - self.time[0].jd) / (
                 self.time[-1].jd - self.time[0].jd
             )
-            m = Basemap(projection="mill", lon_0=0, resolution="c")
-            m.drawcoastlines()
-            # draw parallels and meridians.
-            m.drawparallels(np.arange(-90.0, 120.0, 30.0))
-            m.drawmeridians(np.arange(0.0, 360.0, 60.0))
-            m.scatter(
-                self.longitude,
+            fig, ax = plt.subplots(subplot_kw={"projection": ccrs.PlateCarree()})
+            ax.set_global()
+            ax.coastlines()
+            ax.gridlines(
+                xlocs=np.arange(0.0, 360.0, 60.0),
+                ylocs=np.arange(-90.0, 120.0, 30.0),
+            )
+            sc = ax.scatter(
+                self.longitude.value,
                 self.latitude.value,
-                latlon=True,
+                transform=ccrs.PlateCarree(),
                 marker="o",
                 c=colorlist,
                 cmap=cm,
             )
-            m.plot(*self.polys["saa"].exterior.xy, color="red", latlon=True)
-            m.plot(*self.polys["upper_belt"].exterior.xy, color="red", latlon=True)
-            m.plot(*self.polys["lower_belt"].exterior.xy, color="red", latlon=True)
-            m.colorbar(label="Normalized Time")
-            m.nightshade(self.time[0].to_datetime())
+            for name in ["saa", "upper_belt", "lower_belt"]:
+                ax.plot(
+                    *self.polys[name].exterior.xy,
+                    color="red",
+                    transform=ccrs.PlateCarree(),
+                )
+            fig.colorbar(sc, ax=ax, label="Normalized Time")
             plt.title(f"Padre Craft Orbit from {self.time[0]} to {self.time[-1]}")
             plt.show()
 
